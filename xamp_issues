@@ -1,0 +1,69 @@
+XAMPP issues
+
+
+Error: MySQL shutdown unexpectedly
+
+Solution:
+
+1. Go to folder ‘Xampp\mysql’
+
+2. Copy folder ‘data’ and rename to ‘data_old’
+
+3. Repair folder ‘data’ :
+
+a. Delete next folders:
+
+i. Mysql
+
+ii. Performance_schema
+
+iii. Phpadmin
+
+iv. Test
+
+b. Delete all files except file ‘ibdata1’
+
+4. Copy all files in folder ‘backup’ (except ‘ibdata1’ file) to folder ‘data’
+
+
+https://www.youtube.com/watch?v=84IOtc05TuA
+
+
+Database collatie:
+
+- Collatie voor alle databases = ‘Utf8_general_ci’
+
+
+
+Error: Script time out passed. If you want to finished import, please re-submit same file and import will resume
+
+Deze actie results in a database import error
+
+
+Solution:
+
+Change settings in:
+
+1. Php.ini file (in folder ‘php’)
+
+a. Max_execution_time: 120 à 600 à 6000
+
+b. Max_input_time: 60 à 300 à 3000
+
+c. Memory_limit: 512M à 640M à1024M
+
+d. Upload_max_filesize: 100M à 300M à 1000M
+
+e. Post_max_size: 100 à 2400M
+
+f. Post_max_file_size: 100M à 300M à 1000M
+
+2. My.ini file (in folder ‘mysql\bin’)
+
+a. Max_allowed_packet à 8M à 2400MB
+
+b. Read_buffer_size: 256K à 512K
+
+3. Config.inc.php file
+
+a. $cfg[‘ExecTimeLimit’] à 0
